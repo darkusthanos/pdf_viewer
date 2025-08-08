@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./pdf_viewer_backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./pdf_viewer_backend/.env
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./pdf_viewer_frontend
+    ports:
+      - "5173:5173"
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pdf_viewer
+    ports:
+      - "5432:5432"
